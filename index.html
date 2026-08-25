@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCore AI - Free AI Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#05050a',
+                        cardbg: '#0f0f1a',
+                        neoncyan: '#00f2fe',
+                        neonpurple: '#4facfe',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 242, 254, 0.4)',
+                        'neon-purple': '0 0 20px rgba(79, 172, 254, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#05050a] text-white font-sans min-h-screen flex flex-col justify-between selection:bg-cyan-400 selection:text-black">
+
+    <!-- Header -->
+    <header class="border-b border-gray-800 bg-[#05050a]/90 backdrop-blur-md sticky top-0 z-50 px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-microchip text-cyan-400 text-2xl animate-pulse"></i>
+            <span class="text-xl font-black tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NovaCore AI</span>
+        </div>
+        <div class="text-xs px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-cyan-400 flex items-center space-x-1">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <span>7-Day Free Trial Live</span>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-xl">
+        <div class="text-center my-6">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-500 bg-clip-text text-transparent">
+                NovaCore AI Generator
+            </h1>
+            <p class="text-gray-400 text-sm">Apna prompt likhein aur apni futuristic AI image turant generate karein!</p>
+        </div>
+
+        <!-- Prompt Box Card -->
+        <div class="bg-[#0f0f1a] border border-gray-800 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-gray-300 mb-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 mr-1"></i> Enter Your Prompt:
+                </label>
+                <textarea id="promptInput" rows="3" placeholder="Eg: A futuristic cyberpunk samurai in Mumbai at night..." class="w-full bg-[#05050a] border border-gray-700 rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-sm transition-all"></textarea>
+            </div>
+
+            <button onclick="generateImage()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold py-3.5 px-6 rounded-xl shadow-[0_0_20px_rgba(0,242,254,0.3)] transition-all transform active:scale-95 flex items-center justify-center space-x-2 text-sm">
+                <i class="fa-solid fa-image"></i>
+                <span>Generate Free Image</span>
+            </button>
+
+            <!-- Loading -->
+            <div id="loading" class="hidden text-center mt-6">
+                <div class="inline-block animate-spin rounded-full h-7 w-7 border-3 border-cyan-400 border-t-transparent mb-2"></div>
+                <p class="text-xs text-cyan-400 animate-pulse">NovaCore Engine is creating your image...</p>
+            </div>
+
+            <!-- Output Image -->
+            <div id="output" class="hidden mt-6 text-center">
+                <p class="text-xs text-gray-400 mb-2 font-medium">Aapki Generated Image:</p>
+                <div class="p-2 bg-[#05050a] border border-cyan-400/30 rounded-xl">
+                    <img id="resultImage" src="" alt="AI Output" class="rounded-lg mx-auto max-h-72 object-cover w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Banner Box -->
+        <div class="mt-8 bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-purple-500/30 rounded-2xl p-5 text-center">
+            <h3 class="text-sm font-bold text-cyan-300 mb-1">🔥 Unlock Unlimited AI Power</h3>
+            <p class="text-xs text-gray-300 mb-3">7 din ke free trial ke baad sirf <span class="text-cyan-400 font-bold">$2.99/month</span> mein unlimited generations paayein!</p>
+            <div class="inline-block text-[11px] bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 px-4 py-1.5 rounded-full font-medium">
+                Early Bird Offer - Active
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-[#05050a] py-4 text-center text-xs text-gray-500">
+        <p>&copy; 2026 NovaCore AI. Developed and Owned by Shailesh.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function generateImage() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            const loading = document.getElementById('loading');
+            const output = document.getElementById('output');
+            const resultImage = document.getElementById('resultImage');
+
+            if (!prompt) {
+                alert('Bhai, pehle prompt box mein kuch toh likho!');
+                return;
+            }
+
+            loading.classList.remove('hidden');
+            output.classList.add('hidden');
+
+            const encodedPrompt = encodeURIComponent(prompt);
+            const aiImageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}`;
+
+            const img = new Image();
+            img.src = aiImageUrl;
+            img.onload = function() {
+                resultImage.src = aiImageUrl;
+                loading.classList.add('hidden');
+                output.classList.remove('hidden');
+            };
+        }
+    </script>
+</body>
+</html>
